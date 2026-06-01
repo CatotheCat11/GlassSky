@@ -78,7 +78,7 @@ public class MediaSelect extends Activity {
     }
 
     private void createCards() {
-        mCards = new ArrayList<CardBuilder>();
+        mCards = new ArrayList<>();
 
         mCards.add(new CardBuilder(this, CardBuilder.Layout.MENU)
                 .setText("New photo")
@@ -93,31 +93,24 @@ public class MediaSelect extends Activity {
         }
     }
     private void getMediaFiles() {
-        ArrayList<String> filePaths = new ArrayList<>();
         File dcimDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM) + "/Camera");
         Log.i("MediaSelector", "DCIM directory: " + dcimDir);
 
         if (dcimDir.exists() && dcimDir.isDirectory()) {
             // Get all files in the DCIM directory
             File[] files = dcimDir.listFiles();
-            Log.i("MediaSelector", "Number of files in DCIM directory: " + files.length);
 
             if (files != null) {
+                Log.i("MediaSelector", "Number of files in DCIM directory: " + files.length);
                 // Sort files by last modified date in descending order
                 fileList = new ArrayList<>(Arrays.asList(files));
-                Collections.sort(fileList, new Comparator<File>() {
-                    @Override
-                    public int compare(File f1, File f2) {
-                        return Long.compare(f2.lastModified(), f1.lastModified());
-                    }
-                });
+                Collections.sort(fileList, (f1, f2) -> Long.compare(f2.lastModified(), f1.lastModified()));
                 // Take the last 10 files
                 for (int i = 0; i < Math.min(10, fileList.size()); i++) {
                     mCards.add(new CardBuilder(this, CardBuilder.Layout.CAPTION)
                             .setText("Loading..."));
                     File file = fileList.get(i);
                     if (file.isFile()) {
-                        filePaths.add(file.getAbsolutePath());
                         int finalI = i;
                         Glide.with(this)
                                 .asBitmap()
