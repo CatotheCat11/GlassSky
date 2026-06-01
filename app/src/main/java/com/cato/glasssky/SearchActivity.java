@@ -1,13 +1,11 @@
 package com.cato.glasssky;
 
 import static com.cato.glasssky.ImageRequest.makeImageRequest;
-import static com.cato.glasssky.Timeline.round;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Bitmap;
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
@@ -28,7 +26,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.Executors;
 
 import okhttp3.OkHttpClient;
@@ -60,7 +57,7 @@ public class SearchActivity extends Activity {
                 getString(R.string.auth), Context.MODE_PRIVATE);
         access_token = sharedPref.getString(getString(R.string.access_token), "unset");
 
-        mCards = new ArrayList<CardBuilder>();
+        mCards = new ArrayList<>();
         createCards();
         mCardScrollView = new CardScrollView(this);
         mAdapter = new ExampleCardScrollAdapter();

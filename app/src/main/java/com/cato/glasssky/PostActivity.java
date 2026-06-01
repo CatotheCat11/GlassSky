@@ -488,6 +488,7 @@ public class PostActivity extends Activity {
             mCards.get(mCards.size() - 1).setFootnote("Picture is processing...");
 
             int insertIndex = mCards.size() - 2;
+            String picturePath;
 
             if (data != null && data.hasExtra(Intents.EXTRA_THUMBNAIL_FILE_PATH)) { // This should run only on the Google Glass XE
                 String thumbnailPath = data.getStringExtra(Intents.EXTRA_THUMBNAIL_FILE_PATH);
@@ -496,18 +497,15 @@ public class PostActivity extends Activity {
                 insertNewCard(insertIndex, new CardBuilder(this, CardBuilder.Layout.CAPTION)
                         .addImage(thumbnail));
 
-                String picturePath = data.getStringExtra(Intents.EXTRA_PICTURE_FILE_PATH);
-                processArray.add(picturePath);
-                pendingCardIndex.put(picturePath, insertIndex);
-
+                picturePath = data.getStringExtra(Intents.EXTRA_PICTURE_FILE_PATH);
             } else { // This runs on other devices
                 insertNewCard(insertIndex, new CardBuilder(this, CardBuilder.Layout.MENU)
                         .setText("Processing image"));
 
-                String picturePath = pendingPhotoFile.getAbsolutePath();
-                processArray.add(picturePath);
-                pendingCardIndex.put(picturePath, insertIndex);
+                picturePath = pendingPhotoFile.getAbsolutePath();
             }
+            processArray.add(picturePath);
+            pendingCardIndex.put(picturePath, insertIndex);
 
             if (!processing) {
                 processing = true;
@@ -703,7 +701,6 @@ public class PostActivity extends Activity {
 
                     OkHttpClient client = builder.build();
                     RequestBody requestBody;
-                    long videoLength;
                     String contentType;
                     if (video) {
                         contentType = "video/mp4";
