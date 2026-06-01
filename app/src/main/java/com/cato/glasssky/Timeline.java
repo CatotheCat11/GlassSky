@@ -15,7 +15,6 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
-import android.widget.Toast;
 
 import com.google.android.glass.media.Sounds;
 import com.google.android.glass.widget.CardBuilder;
@@ -67,7 +66,6 @@ public class Timeline extends Activity {
     static int REPLY_REQUEST = 0;
     OkHttpClient client;
     static final int limit = 10;
-    int batchImages = 0;
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault());
 
     @Override
@@ -209,7 +207,7 @@ public class Timeline extends Activity {
                                             public void onImageLoaded(Bitmap bitmap) {
                                                 card[0] = new CardBuilder(Timeline.this, CardBuilder.Layout.CAPTION)
                                                         .setText(caption)
-                                                        .setFootnote(round(replyCount) + " replies, " + round(repostCount) + " reposts, " + round(likeCount) + " likes")
+                                                        .setFootnote(round(replyCount) + " \uD83D\uDCAC   " + round(repostCount) + " \uD83D\uDD01   " + round(likeCount) + " \uD83D\uDC95")
                                                         .setTimestamp(timestamp)
                                                         .addImage(bitmap);
                                                 mCards.add(card[0]);
